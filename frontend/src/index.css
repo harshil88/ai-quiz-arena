@@ -1,0 +1,53 @@
+:root {
+  --paper: #fff6e5;
+  --card: #ffffff;
+  --ink: #161616;
+  --ink-muted: #4a4a4a;
+  --on-ink: #ffffff;
+  --accent: #ffc93c;
+  --accent-blue: #2f4bff;
+  --accent-blue-hover: #1a2fcc;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 28px;
+  --space-top: 56px;
+
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --border-width: 2px;
+  --shadow-raised: 4px 4px 0 var(--ink);
+  --shadow-button: 3px 3px 0 var(--ink);
+
+  color-scheme: light;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+}
+
+a {
+  color: var(--accent-blue);
+}
+
+a:hover {
+  color: var(--accent-blue-hover);
+}
