@@ -25,6 +25,11 @@ class PlayerRepo:
             await self._session.execute(text('LOCK TABLE "user" IN SHARE ROW EXCLUSIVE MODE'))
             yield
 
+    @asynccontextmanager
+    async def transaction(self) -> AsyncIterator[None]:
+        async with self._session.begin():
+            yield
+
     async def get_all_players(self) -> list[Player]:
         users = await self._session.scalars(select(User).order_by(User.id))
         return [to_player(user) for user in users]

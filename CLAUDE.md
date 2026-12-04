@@ -14,8 +14,8 @@
 
 ### Spec-driven, tests first
 
-1. One failing test at a time, starting from the schema. No up-front plan of all tests.
-2. Red: the developer writes the test as a blueprint (format below). Claude turns it into the exact pytest code, adding nothing the blueprint doesn't say. Run it and confirm it fails for the right reason. Wait for review.
+1. One failing test at a time, starting from the schema. No up-front ew.plan of all tests.
+2. Red: the developer writes the test as a blueprint (format below). Claude turns it into the exact pytest code, adding nothing the blueprint doesn't say. Run it and confirm it fails for the right reason. Wait for revi
 3. Green: write the smallest code that makes it pass.
 4. Once a test is approved, it is FROZEN. Never edit, skip, xfail, loosen or delete it to make it pass. If a frozen test looks wrong, stop and explain why.
 
@@ -43,6 +43,15 @@ test_L1_S01_host_cannot_start_alone
   - E2E: a few critical journeys only.
 - Tests must be deterministic. No real LLM calls, no sleeps, no real randomness or wall-clock time inside assertions. If the code doesn't yet let a test control dice values or time, ask how to make it controllable. Don't design it.
 - Concurrency handlings (H1–H6, H10) need tests that actually fire simultaneous requests.
+
+### Integration tests
+
+- Live in `backend/tests/integration/`, separate from `backend/tests/unit/`.
+- Call the FastAPI app in-process with httpx (no running server). Routes, services and repos are the real ones.
+- Database: `quiz_test`, derived from `DATABASE_URL` by swapping the database name. Never the dev `quiz` database.
+- Every test starts clean: tables emptied (and the Redis test database cleared) before each test. No rolled-back transactions, so race tests get real separate connections.
+- Given is set up through the API (e.g. `POST /players` for "neon_fox has joined"), never by inserting rows directly.
+- When is one HTTP request, or several fired at once for races. Then checks status, response body and a follow-up `GET`.
 
 ### Code rules
 

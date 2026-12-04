@@ -20,6 +20,9 @@
 - L1-S08: `lobby_full`
 - Placeholder still failing: L1-S01 `host_cannot_start_alone`
 
+**Tests (integration, `backend/tests/integration/test_lobby_events.py`): 1 passing**
+- L1-S10: `everyone_sees_joins_live` (real quiz_test Postgres and Redis db 1, in-process streaming transport)
+
 **Domain rules added (`backend/app/domain/lobby.py`)**
 - `newcomer_is_host`, `seats_filled`, `has_open_seat`, `is_valid_tag`, `player_length_valid`, `tag_length`, `trim_game_tag`
 
@@ -32,3 +35,7 @@
 - Schema: DICE_ROLL in Redis, key `dice_roll:{user_id}` (score, bonus_score, is_current)
 - ERD artifact in DBML, updated with both
 - ADR 002: live updates over SSE, 30-second grace period before a player counts as left
+
+**Endpoints**
+- `GET /events` (SSE): player list with total_score, is_current, is_online; resent on every lobby change through Redis pub/sub
+- Removed `GET /players` (the player list now comes from `/events`)
