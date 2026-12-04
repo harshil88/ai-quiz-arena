@@ -1,12 +1,12 @@
 """Separate step: create all tables once.
 
-Run from backend/:  .venv/bin/python -m app.create_tables
+Run from backend/:  .venv/bin/python -m app.repos.create_tables
 """
 
 import asyncio
 
-from app import models  # noqa: F401  (registers every table on Base)
-from app.db import Base, engine
+from app.repos import models  # noqa: F401  (registers every table on Base)
+from app.repos.db import Base, engine
 
 
 async def main() -> None:

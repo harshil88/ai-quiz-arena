@@ -3,9 +3,10 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.db import engine
-from app.errors import AppError, app_error_handler
-from app.routers import players
+from app.api import players
+from app.api.errors import domain_error_handler
+from app.domain.errors import DomainError
+from app.repos.db import engine
 
 
 @asynccontextmanager
@@ -16,6 +17,6 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 
 app = FastAPI(title="AI Quiz Arena", lifespan=lifespan)
 
-app.add_exception_handler(AppError, app_error_handler)
+app.add_exception_handler(DomainError, domain_error_handler)
 
 app.include_router(players.router)
